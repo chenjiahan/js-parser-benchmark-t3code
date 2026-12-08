@@ -2,6 +2,24 @@
 
 Measure the time to parse 8,662 tracked JavaScript, TypeScript and JSX/TSX files from [T3 Code](https://github.com/pingdotgg/t3code/tree/3e9ce2748b9bccd10cd839a2ccbf1d28728054cd) into JavaScript-accessible syntax trees. The corpus includes tests, declarations and generated code. The vendored projects under `.repos/` are excluded.
 
+## CI results
+
+GitHub Actions on Ubuntu 24.04 x64, AMD EPYC 9V45, Node.js 24.19.0. Each time is the median of five full passes over 89.9 MiB.
+
+| Package | Version | Median | Files parsed |
+| --- | --- | ---: | ---: |
+| @swc-next/parser | 0.10.0 | 1.528 s | 8,662 / 8,662 |
+| yuku | 0.30.1 | 1.565 s | 8,662 / 8,662 |
+| oxc-parser (raw transfer) | 0.162.0 | 1.766 s | 8,662 / 8,662 |
+| @babel/parser | 8.1.5 | 4.878 s | 8,662 / 8,662 |
+| oxc-parser | 0.162.0 | 6.859 s | 8,662 / 8,662 |
+| @swc/core | 1.16.30 | 8.228 s | 8,662 / 8,662 |
+| acorn + @sveltejs/acorn-typescript | 8.19.0 + 1.0.13 | 16.395 s | 8,656 / 8,662 |
+
+Acorn with its TypeScript plugin rejected five TSX files containing generic arrow functions and one TS file using a const type parameter. Its elapsed time includes those six failed attempts.
+
+[CI run and all five passes](https://github.com/chenjiahan/js-parser-benchmark-t3code/actions/runs/48017854742) · [Median traces and package versions](data/2026-12-08/summary.json)
+
 ## Reproduce
 
 Use Node.js 24.19.0 on a 64-bit system supported by Oxc raw transfer.

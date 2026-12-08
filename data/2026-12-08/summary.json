@@ -1,0 +1,156 @@
+{
+  "revision": "3e9ce2748b9bccd10cd839a2ccbf1d28728054cd",
+  "files": 8662,
+  "bytes": 94283665,
+  "versions": {
+    "@babel/parser": "8.1.5",
+    "@sveltejs/acorn-typescript": "1.0.13",
+    "@swc-next/parser": "0.10.0",
+    "@swc/core": "1.16.30",
+    "acorn": "8.19.0",
+    "oxc-parser": "0.162.0",
+    "yuku": "0.30.1"
+  },
+  "node": "v24.19.0",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "runnerImage": "20261129.29.1",
+  "runId": "48017854742",
+  "benchmarkRevision": "7e575652538e7b89f1e886fe2b42a2c55ee2fa89",
+  "rows": [
+    {
+      "name": "@swc-next/parser",
+      "passed": 8662,
+      "median": {
+        "round": 3,
+        "totalMs": 1528.328483,
+        "path": "swc-next-parser.json",
+        "statements": 163777,
+        "failedFiles": []
+      },
+      "roundTotalsMs": [
+        1510.792154,
+        1637.8505770000002,
+        1528.328483,
+        1592.814529,
+        1391.177061
+      ]
+    },
+    {
+      "name": "yuku",
+      "passed": 8662,
+      "median": {
+        "round": 2,
+        "totalMs": 1565.360857,
+        "path": "yuku.json",
+        "statements": 163777,
+        "failedFiles": []
+      },
+      "roundTotalsMs": [
+        1713.3260879999998,
+        1565.360857,
+        1568.52793,
+        1010.0815790000001,
+        1291.259283
+      ]
+    },
+    {
+      "name": "oxc-parser (raw transfer)",
+      "passed": 8662,
+      "median": {
+        "round": 4,
+        "totalMs": 1766.056846,
+        "path": "oxc-parser-raw.json",
+        "statements": 163777,
+        "failedFiles": []
+      },
+      "roundTotalsMs": [
+        1852.703959,
+        1646.400367,
+        1656.053319,
+        1766.056846,
+        1807.168279
+      ]
+    },
+    {
+      "name": "@babel/parser",
+      "passed": 8662,
+      "median": {
+        "round": 3,
+        "totalMs": 4877.639322999999,
+        "path": "babel-parser.json",
+        "statements": 163773,
+        "failedFiles": []
+      },
+      "roundTotalsMs": [
+        4864.292145,
+        4942.109183,
+        4877.639322999999,
+        4703.718301,
+        4954.096253
+      ]
+    },
+    {
+      "name": "oxc-parser",
+      "passed": 8662,
+      "median": {
+        "round": 4,
+        "totalMs": 6858.702158,
+        "path": "oxc-parser.json",
+        "statements": 163777,
+        "failedFiles": []
+      },
+      "roundTotalsMs": [
+        7108.781366,
+        6714.117344,
+        6614.636727,
+        6858.702158,
+        7123.546827
+      ]
+    },
+    {
+      "name": "@swc/core",
+      "passed": 8662,
+      "median": {
+        "round": 1,
+        "totalMs": 8228.072325,
+        "path": "swc-core.json",
+        "statements": 163777,
+        "failedFiles": []
+      },
+      "roundTotalsMs": [
+        8228.072325,
+        8150.672788999999,
+        8058.728582999999,
+        8646.431052,
+        8526.871076000001
+      ]
+    },
+    {
+      "name": "acorn",
+      "passed": 8656,
+      "median": {
+        "round": 3,
+        "totalMs": 16395.0139,
+        "path": "acorn.json",
+        "statements": 163529,
+        "failedFiles": [
+          519,
+          628,
+          629,
+          1471,
+          1634,
+          7949
+        ]
+      },
+      "roundTotalsMs": [
+        15870.133229,
+        15932.524057,
+        16395.0139,
+        16687.954434000003,
+        16630.02748
+      ]
+    }
+  ]
+}
