@@ -50,7 +50,10 @@ function ParserRace() {
           <div className="heading">
             <div className="kicker"><i /><i /><i /><span>npm parser benchmark / JavaScript API</span></div>
             <h1>Parsing <b>T3 Code</b></h1>
-            <div className="corpus"><strong>{total}</strong> source files <i/> JS · TS · TSX</div>
+          </div>
+          <div className="corpus">
+            <div className="file-types">JS · TS · TSX</div>
+            <div className="file-count"><strong>{total}</strong><span>source files</span></div>
           </div>
         </header>
         <section>
