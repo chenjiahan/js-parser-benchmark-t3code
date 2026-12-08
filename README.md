@@ -45,7 +45,7 @@ The [Actions workflow](../../actions/workflows/bench.yml) publishes a job summar
 
 ## Render the animation
 
-The 9.5-second replay uses one clock at 2.4× speed. Each bar counts files processed, including attempts that reported a diagnostic. Each elapsed time freezes at the end of the median pass.
+The video shows the first eight seconds of the median passes in real time. Unfinished bars stop at their measured file counts at the cutoff. Each bar counts files processed, including attempts that reported a diagnostic. Each elapsed time freezes at the end of the median pass.
 
 ```sh
 cd video

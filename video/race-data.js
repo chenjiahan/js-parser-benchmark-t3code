@@ -25,8 +25,6 @@ export const lanes = summary.rows.map(({ name, median }) => {
   return { name, label, color, version, end: median.totalMs, times: trace.elapsedMs };
 });
 
-export const lastFinish = Math.max(...lanes.map(lane => lane.end));
-
 // Number of completed attempts at a given instant, including ties.
 export function completed(times, ms) {
   let lo = 0;

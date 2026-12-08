@@ -4,12 +4,14 @@ import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/barlow-condensed/latin-800-italic.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
-import { lanes, lastFinish, completed, summary } from './race-data';
+import { lanes, completed, summary } from './race-data';
 import './style.css';
 
 const formatFiles = new Intl.NumberFormat('en-US');
 const total = formatFiles.format(summary.files);
-const playback = 2.4;
+const seconds = 8;
+const fps = 60;
+const cutoffMs = seconds * 1000;
 
 function Lane({ lane, ms }) {
   const processed = completed(lane.times, ms);
@@ -37,31 +39,23 @@ function Lane({ lane, ms }) {
 
 function ParserRace() {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const ms = Math.max(0, Math.min(lastFinish, (frame / fps - 0.5) * 1000 * playback));
-  const time = (ms / 1000).toFixed(3);
+  const { fps, durationInFrames } = useVideoConfig();
+  // Include the exact cutoff in the closing frame.
+  const ms = frame === durationInFrames - 1 ? cutoffMs : frame * 1000 / fps;
   return (
     <AbsoluteFill className="scene">
       <div className="horizon" />
       <main>
         <header>
           <div className="heading">
-            <div className="kicker"><i /><i /><i /><span>JS PARSER BENCHMARK</span></div>
+            <div className="kicker"><i /><i /><i /><span>npm parser benchmark / JavaScript API</span></div>
             <h1>Parsing <b>T3 Code</b></h1>
-            <div className="corpus"><strong>{total}</strong> source files <i/> {(summary.bytes / 2 ** 20).toFixed(1)} MiB <i/> JS · TS · TSX</div>
-          </div>
-          <div className="clock">
-            <div className="clock-label"><span>BENCHMARK CLOCK</span><span>{playback.toFixed(1)}× REPLAY</span></div>
-            <div className="digits">{time.padStart(6, '0')}<small> s</small></div>
-            <div className="time-axis">
-              {lanes.map(lane => <i key={lane.name} style={{ left: (lane.end / lastFinish * 100) + '%', backgroundColor: ms >= lane.end ? lane.color : '#5a6781' }} />)}
-              <div style={{ width: (ms / lastFinish * 100) + '%' }} />
-            </div>
+            <div className="corpus"><strong>{total}</strong> source files <i/> JS · TS · TSX</div>
           </div>
         </header>
         <section>
           <div className="legend grid">
-            <span>Package</span>
+            <span>npm package</span>
             <div className="scale"><span>0%</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>
             <span>Files processed</span><span>Elapsed</span>
           </div>
@@ -76,5 +70,5 @@ function ParserRace() {
   );
 }
 
-const Root = () => <Composition id="ParserRace" component={ParserRace} width={1920} height={1080} fps={60} durationInFrames={570} />;
+const Root = () => <Composition id="ParserRace" component={ParserRace} width={1920} height={1080} fps={fps} durationInFrames={seconds * fps} />;
 registerRoot(Root);
