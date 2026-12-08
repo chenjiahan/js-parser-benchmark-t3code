@@ -1,4 +1,4 @@
-export const names = ['acorn', '@babel/parser', '@swc/core', '@swc-next/parser', 'yuku-parser', 'yuku', 'oxc-parser', 'oxc-parser (raw transfer)'];
+export const names = ['acorn', '@babel/parser', '@swc/core', '@swc-next/parser', 'yuku', 'oxc-parser', 'oxc-parser (raw transfer)'];
 
 export async function loadParser(name) {
   switch (name) {
@@ -36,7 +36,6 @@ export async function loadParser(name) {
       const { parseSync } = await import(name);
       return ({ text, lang, sourceType }) => parseSync(text, { lang, sourceType }).program;
     }
-    case 'yuku-parser':
     case 'yuku': {
       const { parse } = await import(name);
       return ({ text, lang, sourceType }) => {
