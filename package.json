@@ -1,0 +1,17 @@
+{
+  "name": "js-parser-benchmark-t3code",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench": "node bench/run.mjs"
+  },
+  "dependencies": {
+    "@babel/parser": "8.1.5",
+    "@sveltejs/acorn-typescript": "1.0.13",
+    "@swc-next/parser": "0.10.0",
+    "@swc/core": "1.16.30",
+    "acorn": "8.19.0",
+    "oxc-parser": "0.162.0",
+    "yuku-parser": "0.19.0"
+  }
+}

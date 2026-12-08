@@ -1,0 +1,34 @@
+name: Parser benchmark
+on:
+  push:
+    branches: [main]
+    paths: ['bench/**', 'package*.json', '.github/workflows/bench.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: pingdotgg/t3code
+          ref: 3e9ce2748b9bccd10cd839a2ccbf1d28728054cd
+          path: corpus
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.19.0
+      - run: npm ci
+      - run: npm run bench
+      - uses: actions/upload-artifact@v7
+        with:
+          name: parser-results
+          path: results/
+          if-no-files-found: error
