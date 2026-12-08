@@ -2,6 +2,10 @@
 
 Measure the time to parse 8,662 tracked JavaScript, TypeScript and JSX/TSX files from [T3 Code](https://github.com/pingdotgg/t3code/tree/3e9ce2748b9bccd10cd839a2ccbf1d28728054cd) into JavaScript-accessible syntax trees. The corpus includes tests, declarations and generated code. The vendored projects under `.repos/` are excluded.
 
+[![Replay of seven parser configurations processing the T3 Code corpus](video/parser-race.webp)](video/parser-race.mp4)
+
+[Download the 1080p video](https://raw.githubusercontent.com/chenjiahan/js-parser-benchmark-t3code/main/video/parser-race.mp4) · [Remotion source](video/)
+
 ## CI results
 
 GitHub Actions on Ubuntu 24.04 x64, AMD EPYC 9V45, Node.js 24.19.0. Each time is the median of five full passes over 89.9 MiB.
@@ -12,7 +16,7 @@ GitHub Actions on Ubuntu 24.04 x64, AMD EPYC 9V45, Node.js 24.19.0. Each time is
 | yuku | 0.30.1 | 1.565 s | 8,662 / 8,662 |
 | oxc-parser (raw transfer) | 0.162.0 | 1.766 s | 8,662 / 8,662 |
 | @babel/parser | 8.1.5 | 4.878 s | 8,662 / 8,662 |
-| oxc-parser | 0.162.0 | 6.859 s | 8,662 / 8,662 |
+| oxc-parser (default) | 0.162.0 | 6.859 s | 8,662 / 8,662 |
 | @swc/core | 1.16.30 | 8.228 s | 8,662 / 8,662 |
 | acorn + @sveltejs/acorn-typescript | 8.19.0 + 1.0.13 | 16.395 s | 8,656 / 8,662 |
 
@@ -38,3 +42,15 @@ Each parser processes the same sorted paths synchronously. Each measured pass st
 Acorn uses the Svelte TypeScript plugin for TS/TSX and declaration syntax, with locations enabled as required by the plugin. Oxc default and eager raw transfer use identical options except for `experimentalRawTransfer`. The latter requires native support. Both modes must report the same successful files and top-level statement count. Declaration files use module grammar so ambient exports work in .d.cts. Other explicit CommonJS extensions use CommonJS mode. The remaining files use module mode. Decorators are enabled for the decorated Nitro declarations. Yuku uses the maintained yuku package.
 
 The [Actions workflow](../../actions/workflows/bench.yml) publishes a job summary and a `parser-results` artifact. Its `summary.json` points to each median pass, `files.json` lists the paths in processing order, and each pass includes cumulative milliseconds after every file, plus the indices, paths and messages for failures. An unsuccessful attempt advances the attempted-file count only. Only parsers that succeed on every file qualify for the full-corpus ranking.
+
+## Render the animation
+
+The 9.5-second replay uses one clock at 2.4× speed. Each bar counts files processed, including attempts that reported a diagnostic. Each elapsed time freezes at the end of the median pass.
+
+```sh
+cd video
+npm ci
+npm run render
+```
+
+Run `npm run studio` inside `video/` to preview or scrub the composition.
