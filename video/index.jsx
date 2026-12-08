@@ -37,13 +37,13 @@ function Lane({ lane, ms }) {
   );
 }
 
-function ParserRace() {
+function ParserRace({ square = false }) {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   // Include the exact cutoff in the closing frame.
   const ms = frame === durationInFrames - 1 ? cutoffMs : frame * 1000 / fps;
   return (
-    <AbsoluteFill className="scene">
+    <AbsoluteFill className={square ? "scene square" : "scene"}>
       <div className="horizon" />
       <main>
         <header>
@@ -73,5 +73,11 @@ function ParserRace() {
   );
 }
 
-const Root = () => <Composition id="ParserRace" component={ParserRace} width={1920} height={1080} fps={fps} durationInFrames={seconds * fps} />;
+const Root = () => (
+  <>
+    <Composition id="ParserRace" component={ParserRace} width={1920} height={1080} fps={fps} durationInFrames={seconds * fps} />
+    <Composition id="ParserRaceSquare" component={ParserRace} defaultProps={{ square: true }}
+      width={1200} height={1200} fps={30} durationInFrames={seconds * 30} />
+  </>
+);
 registerRoot(Root);

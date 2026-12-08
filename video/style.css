@@ -53,3 +53,29 @@ footer { display: flex; justify-content: space-between; align-items: center; mar
 footer span { display: inline-flex; align-items: center; gap: 12px; }
 footer b { color: #63768b; font-weight: 500; }
 .ci-icon { width: 12px; height: 12px; background: #bdfd78; border-radius: 50%; }
+
+.square main { padding: 42px 50px; }
+.square header { height: 172px; padding-top: 6px; }
+.square h1 { font-size: 96px; }
+.square .kicker, .square .file-types { font-size: 20px; letter-spacing: 1.4px; }
+.square .file-count { margin-top: 20px; gap: 12px; }
+.square .file-count strong { font-size: 78px; }
+.square .file-count span { font-size: 30px; }
+.square .legend { display: flex; justify-content: space-between; height: 46px; font-size: 21px; }
+.square .legend .scale, .square .legend > span:nth-last-child(2) { display: none; }
+.square .lane {
+  height: 123px; padding: 9px 0 12px; column-gap: 24px; row-gap: 3px;
+  grid-template-columns: minmax(0,1fr) auto;
+  grid-template-rows: 56px 40px;
+  grid-template-areas: "package result" "track count";
+}
+.square .package { grid-area: package; gap: 15px; }
+.square .package > div { display: flex; align-items: baseline; gap: 17px; }
+.square .package strong { font-size: 52px; }
+.square .package small { font-size: 23px; }
+.square .result { grid-area: result; }
+.square .result strong { font-size: 48px; }
+.square .track { grid-area: track; height: 38px; }
+.square .count { grid-area: count; min-width: 273px; font-size: 34px; }
+.square footer { margin-top: 22px; font-size: 19px; }
+.square footer span { gap: 7px; }

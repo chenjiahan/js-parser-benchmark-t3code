@@ -4,7 +4,7 @@ Measure the time to parse 8,662 tracked JavaScript, TypeScript and JSX/TSX files
 
 [![Replay of seven parser configurations processing the T3 Code corpus](video/parser-race.webp)](video/parser-race.mp4)
 
-[Download the 1080p video](https://raw.githubusercontent.com/chenjiahan/js-parser-benchmark-t3code/main/video/parser-race.mp4) · [Remotion source](video/)
+[Download the square video for X](https://raw.githubusercontent.com/chenjiahan/js-parser-benchmark-t3code/main/video/parser-race-x.mp4) · [Download the widescreen video](https://raw.githubusercontent.com/chenjiahan/js-parser-benchmark-t3code/main/video/parser-race.mp4) · [Remotion source](video/)
 
 ## CI results
 
@@ -50,7 +50,8 @@ The video shows the first eight seconds of the median passes in real time. Unfin
 ```sh
 cd video
 npm ci
-npm run render
+npm run render      # 1920 × 1080, 60 fps
+npm run render:x    # 1200 × 1200, 30 fps
 ```
 
 Run `npm run studio` inside `video/` to preview or scrub the composition.

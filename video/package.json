@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "studio": "remotion studio index.jsx",
-    "render": "remotion render index.jsx ParserRace parser-race.mp4 --codec=h264 --crf=16 --concurrency=4"
+    "render": "remotion render index.jsx ParserRace parser-race.mp4 --codec=h264 --crf=16 --concurrency=4",
+    "render:x": "remotion render index.jsx ParserRaceSquare parser-race-x.mp4 --codec=h264 --crf=16 --concurrency=4"
   },
   "dependencies": {
     "@fontsource/barlow": "5.3.1",
