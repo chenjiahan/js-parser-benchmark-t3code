@@ -1,4 +1,4 @@
-export const names = ['acorn', '@babel/parser', '@swc/core', '@swc-next/parser', 'yuku-parser', 'oxc-parser', 'oxc-parser (raw transfer)'];
+export const names = ['acorn', '@babel/parser', '@swc/core', '@swc-next/parser', 'yuku-parser', 'yuku', 'oxc-parser', 'oxc-parser (raw transfer)'];
 
 export async function loadParser(name) {
   switch (name) {
@@ -17,7 +17,7 @@ export async function loadParser(name) {
     case '@babel/parser': {
       const { parse } = await import(name);
       return ({ text, lang, sourceType }) => {
-        const plugins = [];
+        const plugins = ['decorators'];
         if (lang === 'tsx' || lang === 'jsx') plugins.push('jsx');
         if (lang === 'ts' || lang === 'tsx' || lang === 'dts') plugins.push(['typescript', { dts: lang === 'dts' }]);
         return parse(text, { sourceType, plugins, attachComment: false }).program;
@@ -28,7 +28,7 @@ export async function loadParser(name) {
       return ({ text, lang, sourceType }) => {
         const syntax = lang === 'js' || lang === 'jsx'
           ? { syntax: 'ecmascript', jsx: lang === 'jsx' }
-          : { syntax: 'typescript', tsx: lang === 'tsx', dts: lang === 'dts' };
+          : { syntax: 'typescript', tsx: lang === 'tsx', dts: lang === 'dts', decorators: true };
         return parseSync(text, { ...syntax, isModule: sourceType === 'module' ? true : 'commonjs', target: 'esnext' });
       };
     }
@@ -36,7 +36,8 @@ export async function loadParser(name) {
       const { parseSync } = await import(name);
       return ({ text, lang, sourceType }) => parseSync(text, { lang, sourceType }).program;
     }
-    case 'yuku-parser': {
+    case 'yuku-parser':
+    case 'yuku': {
       const { parse } = await import(name);
       return ({ text, lang, sourceType }) => {
         const result = parse(text, { lang, sourceType });

@@ -21,6 +21,6 @@ export function listFiles() {
 export function loadFile(path) {
   let lang = path.endsWith('sx') ? path.slice(-3) : path.endsWith('ts') ? 'ts' : 'js';
   if (/\.d\.[cm]?ts$/.test(path)) lang = 'dts';
-  const sourceType = /\.c[jt]s$/.test(path) ? 'commonjs' : 'module';
+  const sourceType = lang !== 'dts' && /\.c[jt]s$/.test(path) ? 'commonjs' : 'module';
   return { path, lang, sourceType, text: readFileSync('corpus/' + path, 'utf8') };
 }
